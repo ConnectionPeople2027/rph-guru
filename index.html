@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPH Guru - Jana RPH Harian</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f3f5f9;
+  color: #243047;
+}
+
+header {
+  background: #183b66;
+  color: white;
+  padding: 22px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+header p {
+  margin-bottom: 0;
+  color: #dce8f7;
+}
+
+main {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #0000000b;
+}
+
+h2 {
+  color: #183b66;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd3df;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+.primary {
+  background: #1768c4;
+  color: white;
+  width: 100%;
+}
+
+.secondary {
+  background: #e8eef7;
+  color: #183b66;
+}
+
+.result {
+  line-height: 1.7;
+  white-space: normal;
+}
+
+.result h3 {
+  color: #183b66;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 6px;
+}
+
+.small {
+  color: #68758a;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media print {
+  header, .form-card, .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  main {
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .card {
+    box-shadow: none;
+    padding: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>RPH GURU</h1>
+  <p>Sistem Jana Rancangan Pengajaran Harian</p>
+</header>
+
+<main>
+
+<section class="card form-card">
+  <h2>Maklumat Rancangan Pengajaran Harian</h2>
+
+  <label>Nama Guru</label>
+  <input id="guru" placeholder="Masukkan nama guru">
+
+  <div class="row">
+    <div>
+      <label>Tarikh Pengajaran</label>
+      <input type="date" id="tarikh">
+    </div>
+    <div>
+      <label>Hari</label>
+      <input id="hari" readonly>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Tahun</label>
+      <select id="tahun">
+        <option value="">Pilih Tahun</option>
+        <option>Tahun 1</option>
+        <option>Tahun 2</option>
+        <option>Tahun 3</option>
+        <option>Tahun 4</option>
+        <option>Tahun 5</option>
+        <option>Tahun 6</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Kelas</label>
+      <input id="kelas" placeholder="Contoh: 4 Bestari">
+    </div>
+  </div>
+
+  <label>Mata Pelajaran</label>
+  <select id="subjek">
+    <option value="">Pilih Mata Pelajaran</option>
+    <option>Bahasa Melayu</option>
+    <option>Bahasa Inggeris</option>
+    <option>Matematik</option>
+    <option>Sains</option>
+    <option>Sejarah</option>
+    <option>Pendidikan Islam</option>
+    <option>Pendidikan Moral</option>
+    <option>Pendidikan Jasmani</option>
+    <option>Pendidikan Kesihatan</option>
+    <option>Pendidikan Seni Visual</option>
+    <option>Reka Bentuk dan Teknologi</option>
+    <option>Bahasa Arab</option>
+    <option>Sejarah</option>
+    <option>Lain-lain</option>
+  </select>
+
+  <div class="row">
+    <div>
+      <label>Masa Mula</label>
+      <input type="time" id="mula">
+    </div>
+    <div>
+      <label>Masa Tamat</label>
+      <input type="time" id="tamat">
+    </div>
+  </div>
+
+  <label>Tajuk / Topik Pembelajaran</label>
+  <input id="topik" placeholder="Contoh: Kata Adjektif">
+
+  <label>Standard Kandungan (DSKP)</label>
+  <textarea id="sk" placeholder="Masukkan standard kandungan daripada DSKP"></textarea>
+
+  <label>Standard Pembelajaran (DSKP)</label>
+  <textarea id="sp" placeholder="Masukkan standard pembelajaran daripada DSKP"></textarea>
+
+  <label>Objektif Pembelajaran</label>
+  <textarea id="objektif" placeholder="Apakah yang murid perlu capai?"></textarea>
+
+  <label>Bilangan Murid</label>
+  <input type="number" id="murid" placeholder="Contoh: 30">
+
+  <label>Catatan / Keperluan Khas</label>
+  <textarea id="catatan" placeholder="Contoh: Aktiviti pemulihan untuk murid yang memerlukan bimbingan"></textarea>
+
+  <button class="primary" onclick="janaRPH()">JANA RPH SEKARANG</button>
+</section>
+
+<section class="card" id="paparan" style="display:none">
+  <div id="hasil" class="result"></div>
+
+  <div class="no-print">
+    <button class="primary" onclick="simpanRPH()">SIMPAN RPH</button>
+    <button class="secondary" onclick="window.print()">CETAK / SIMPAN PDF</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Rekod RPH Tersimpan</h2>
+  <div id="senarai">Belum ada rekod RPH.</div>
+</section>
+
+</main>
+
+<script>
+const el = id => document.getElementById(id);
+
+function selamat(teks) {
+  return String(teks || "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+function kemasKiniHari() {
+  const tarikh = el("tarikh").value;
+  if (!tarikh) return;
+  const d = new Date(tarikh + "T12:00:00");
+  el("hari").value = new Intl.DateTimeFormat("ms-MY", {
+    weekday: "long"
+  }).format(d);
+}
+
+el("tarikh").value =
+  new Date().toLocaleDateString("en-CA");
+kemasKiniHari();
+
+el("tarikh").addEventListener("change", kemasKiniHari);
+
+let rphSemasa = null;
+
+function janaRPH() {
+  const wajib = ["guru","tarikh","tahun","kelas","subjek",
+    "mula","tamat","topik","sk","sp","objektif"];
+
+  for (const id of wajib) {
+    if (!el(id).value.trim()) {
+      alert("Sila lengkapkan semua maklumat wajib dahulu.");
+      el(id).focus();
+      return;
+    }
+  }
+
+  if (el("tamat").value <= el("mula").value) {
+    alert("Masa tamat mestilah selepas masa mula.");
+    return;
+  }
+
+  const data = {};
+  [
+    "guru","tarikh","hari","tahun","kelas","subjek",
+    "mula","tamat","topik","sk","sp","objektif",
+    "murid","catatan"
+  ].forEach(id => data[id] = el(id).value);
+
+  rphSemasa = data;
+
+  const aktiviti = [
+    ["Set Induksi", "Guru memulakan pengajaran dengan mengaitkan tajuk pembelajaran dengan pengetahuan sedia ada murid."],
+    ["Langkah 1", "Guru menerangkan isi pembelajaran dan memberikan contoh yang berkaitan dengan tajuk."],
+    ["Langkah 2", "Murid menjalankan aktiviti individu atau berkumpulan berdasarkan tugasan yang diberikan."],
+    ["Langkah 3", "Murid membentangkan hasil kerja dan guru memberikan bimbingan serta maklum balas."],
+    ["Penutup", "Guru membuat rumusan pembelajaran dan menilai tahap penguasaan murid."]
+  ];
+
+  const aktivitiHTML = aktiviti.map(a =>
+    `<p><strong>${a[0]}:</strong> ${a[1]}</p>`
+  ).join("");
+
+  el("hasil").innerHTML = `
+    <h2>RANCANGAN PENGAJARAN HARIAN</h2>
+    <p><strong>Nama Guru:</strong> ${selamat(data.guru)}</p>
+    <p><strong>Tarikh:</strong> ${selamat(data.tarikh)}</p>
+    <p><strong>Hari:</strong> ${selamat(data.hari)}</p>
+    <p><strong>Kelas:</strong> ${selamat(data.kelas)}</p>
+    <p><strong>Tahun:</strong> ${selamat(data.tahun)}</p>
+    <p><strong>Mata Pelajaran:</strong> ${selamat(data.subjek)}</p>
+    <p><strong>Masa:</strong> ${selamat(data.mula)} - ${selamat(data.tamat)}</p>
+    <p><strong>Bilangan Murid:</strong> ${selamat(data.murid || "Tidak dinyatakan")}</p>
+
+    <h3>Tajuk Pembelajaran</h3>
+    <p>${selamat(data.topik)}</p>
+
+    <h3>Standard Kandungan</h3>
+    <p>${selamat(data.sk)}</p>
+
+    <h3>Standard Pembelajaran</h3>
+    <p>${selamat(data.sp)}</p>
+
+    <h3>Objektif Pembelajaran</h3>
+    <p>${selamat(data.objektif)}</p>
+
+    <h3>Aktiviti Pengajaran dan Pembelajaran</h3>
+    ${aktivitiHTML}
+
+    <h3>Bahan Bantu Mengajar (BBM)</h3>
+    <p>Disesuaikan dengan bahan dan sumber yang digunakan oleh guru.</p>
+
+    <h3>Catatan</h3>
+    <p>${selamat(data.catatan || "Tiada catatan")}</p>
+
+    <h3>Refleksi Guru</h3>
+    <p>Bilangan murid mencapai objektif: __________</p>
+    <p>Bilangan murid belum mencapai objektif: __________</p>
+    <p>Tindakan susulan: ______________________________</p>
+    <p class="small">Nota: Draf RPH ini perlu disemak dan disesuaikan oleh guru sebelum digunakan.</p>
+  `;
+
+  el("paparan").style.display = "block";
+  el("paparan").scrollIntoView({behavior:"smooth"});
+}
+
+function simpanRPH() {
+  if (!rphSemasa) return;
+
+  const rekod = JSON.parse(localStorage.getItem("rekodRPH") || "[]");
+  rekod.push(rphSemasa);
+  localStorage.setItem("rekodRPH", JSON.stringify(rekod));
+
+  alert("RPH berjaya disimpan pada peranti ini.");
+  paparRekod();
+}
+
+function paparRekod() {
+  const rekod = JSON.parse(localStorage.getItem("rekodRPH") || "[]");
+  el("senarai").innerHTML = rekod.length
+    ? rekod.map((r,i) => `
+      <p>
+        <strong>${selamat(r.tarikh)} - ${selamat(r.subjek)}</strong><br>
+        ${selamat(r.kelas)} | ${selamat(r.topik)}
+        <button class="secondary" onclick="bukaRekod(${i})">Lihat</button>
+      </p>
+    `).join("")
+    : "Belum ada rekod RPH.";
+}
+
+function bukaRekod(i) {
+  const rekod = JSON.parse(localStorage.getItem("rekodRPH") || "[]");
+  const r = rekod[i];
+  if (!r) return;
+
+  Object.keys(r).forEach(id => {
+    if (el(id)) el(id).value = r[id];
+  });
+
+  kemasKiniHari();
+  janaRPH();
+}
+
+paparRekod();
+</script>
+
+</body>
+</html>
